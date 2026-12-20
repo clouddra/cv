@@ -34,8 +34,8 @@ export function ResumeDocument({ data }: ResumeDocumentProps) {
   const blocks = useMemo(() => buildAtomicBlocks(data), [data]);
   const blockMap = useMemo(() => new Map(blocks.map((b) => [b.id, b])), [blocks]);
 
-  const stageRef = useRef<HTMLDivElement>(null);
-  const probeRef = useRef<HTMLDivElement>(null);
+  const blockRulerRef = useRef<HTMLDivElement>(null);
+  const pageHeightRulerRef = useRef<HTMLDivElement>(null);
 
   const [pages, setPages] = useState<PageAllocation[]>(() => [
     { blockIds: blocks.map((b) => b.id), usedHeight: 0, fillRatio: 0, blockGap: 10.5 },
@@ -43,20 +43,20 @@ export function ResumeDocument({ data }: ResumeDocumentProps) {
   const [paginated, setPaginated] = useState(false);
 
   const measureAndPack = (markReady: boolean) => {
-    const stage = stageRef.current;
-    const probe = probeRef.current;
-    if (!stage || !probe) return;
+    const blockRuler = blockRulerRef.current;
+    const pageHeightRuler = pageHeightRulerRef.current;
+    if (!blockRuler || !pageHeightRuler) return;
 
-    const probeHeight = probe.getBoundingClientRect().height;
-    const stageWidth = stage.getBoundingClientRect().width;
-    // Ignore hidden states (e.g. @media print collapsing .measureStage / .mmProbe to 0x0)
-    if (probeHeight <= 0 || stageWidth <= 0) return;
+    const rulerHeight = pageHeightRuler.getBoundingClientRect().height;
+    const rulerWidth = blockRuler.getBoundingClientRect().width;
+    // Ignore hidden states (e.g. @media print hiding both rulers)
+    if (rulerHeight <= 0 || rulerWidth <= 0) return;
 
-    const pageContentHeight = probeHeight - SAFETY_BUFFER_PX;
-    const blockGap = Number.parseFloat(getComputedStyle(stage).rowGap) || 10.5;
+    const pageContentHeight = rulerHeight - SAFETY_BUFFER_PX;
+    const blockGap = Number.parseFloat(getComputedStyle(blockRuler).rowGap) || 10.5;
 
     const measurements: BlockMeasurement[] = blocks.map((block) => {
-      const el = stage.querySelector<HTMLElement>(`[data-block-id="${block.id}"]`);
+      const el = blockRuler.querySelector<HTMLElement>(`[data-block-id="${block.id}"]`);
       return {
         id: block.id,
         height: el ? Math.ceil(el.getBoundingClientRect().height) : 0,
@@ -92,14 +92,14 @@ export function ResumeDocument({ data }: ResumeDocumentProps) {
       run();
     }
 
-    const stage = stageRef.current;
-    if (!stage || typeof ResizeObserver === 'undefined')
+    const blockRuler = blockRulerRef.current;
+    if (!blockRuler || typeof ResizeObserver === 'undefined')
       return () => {
         cancelled = true;
       };
 
     const observer = new ResizeObserver(run);
-    observer.observe(stage);
+    observer.observe(blockRuler);
 
     return () => {
       cancelled = true;
@@ -109,8 +109,8 @@ export function ResumeDocument({ data }: ResumeDocumentProps) {
 
   return (
     <main className={styles.shell} data-paginated={paginated ? 'true' : 'false'}>
-      <div ref={probeRef} className={styles.mmProbe} aria-hidden="true" />
-      <div ref={stageRef} className={styles.measureStage} aria-hidden="true">
+      <div ref={pageHeightRulerRef} className={styles.pageHeightRuler} aria-hidden="true" />
+      <div ref={blockRulerRef} className={styles.blockRuler} aria-hidden="true">
         {blocks.map((block) => (
           <div key={block.id} data-block-id={block.id}>
             {renderBlock(block, data)}
