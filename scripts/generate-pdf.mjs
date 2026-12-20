@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, stat, unlink, writeFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
+import process from 'node:process';
 import { chromium } from 'playwright';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -57,6 +58,19 @@ function countPdfPages(pdfBuffer) {
   return matches ? matches.length : 0;
 }
 
+async function clearOldScreenshots(dir) {
+  try {
+    const entries = await readdir(dir);
+    await Promise.all(
+      entries
+        .filter((name) => /^page-\d+\.png$/.test(name))
+        .map((name) => unlink(join(dir, name))),
+    );
+  } catch {
+    // Directory may not exist yet
+  }
+}
+
 async function main() {
   const { server, url } = await startStaticServer(DIST_DIR);
   const browser = await chromium.launch();
@@ -80,11 +94,11 @@ async function main() {
     }
 
     const metrics = await page.evaluate(() => {
-      const sheets = Array.from(document.querySelectorAll('.page'));
+      const sheets = Array.from(document.querySelectorAll('[data-page]'));
       const fullText = sheets.map((s) => s.innerText).join('\n');
       const pages = sheets.map((sheet, index) => {
-        const content = sheet.querySelector('.page-content');
-        const footer = sheet.querySelector('.page-footer');
+        const content = sheet.querySelector('[data-page-content]');
+        const footer = sheet.querySelector('[data-page-footer]');
         const style = getComputedStyle(sheet);
         const padTop = Number.parseFloat(style.paddingTop) || 0;
         const padBottom = Number.parseFloat(style.paddingBottom) || 0;
@@ -103,7 +117,7 @@ async function main() {
     });
 
     if (metrics.pages.length === 0) {
-      throw new Error('No .page elements found.');
+      throw new Error('No [data-page] elements found.');
     }
 
     for (const p of metrics.pages) {
@@ -119,20 +133,8 @@ async function main() {
       console.warn(`Warning: Page ${lastPage.page} is lightly filled (${Math.round(lastPage.fillRatio * 100)}%).`);
     }
 
-    // Verify ATS reading order
-    const expectedOrder = [
-      'Yun Long Chong',
-      'Technical Skills',
-      'Experience',
-      'Airwallex',
-      'GIC',
-      'GoTo Financial',
-      'Indeed',
-      'nuTonomy (now Motional)',
-      'GovTech',
-      'Education',
-      'National University of Singapore',
-    ];
+    // Verify generic ATS section reading order (decoupled from specific company names)
+    const expectedOrder = ['Technical Skills', 'Experience', 'Education'];
     let cursor = -1;
     for (const heading of expectedOrder) {
       const pos = metrics.fullText.indexOf(heading, cursor + 1);
@@ -144,7 +146,8 @@ async function main() {
 
     if (TAKE_SCREENSHOTS) {
       await mkdir(ARTIFACTS_DIR, { recursive: true });
-      const locators = page.locator('.page');
+      await clearOldScreenshots(ARTIFACTS_DIR);
+      const locators = page.locator('[data-page]');
       const count = await locators.count();
       for (let i = 0; i < count; i++) {
         const shotPath = join(ARTIFACTS_DIR, `page-${i + 1}.png`);
@@ -155,7 +158,7 @@ async function main() {
 
     // Verify print media does not collapse pagination (guards ResizeObserver on hidden stage)
     await page.emulateMedia({ media: 'print' });
-    const printPageCount = await page.locator('.page').count();
+    const printPageCount = await page.locator('[data-page]').count();
     if (printPageCount !== metrics.pages.length) {
       throw new Error(`Print media collapsed pages (${printPageCount}) !== screen pages (${metrics.pages.length})`);
     }

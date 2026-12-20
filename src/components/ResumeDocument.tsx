@@ -6,6 +6,7 @@ import { EducationSection } from './EducationSection';
 import { ExperienceEntry } from './ExperienceEntry';
 import { Header } from './Header';
 import { PageSheet } from './PageSheet';
+import styles from './ResumeDocument.module.css';
 import { SkillsSection } from './SkillsSection';
 
 interface ResumeDocumentProps {
@@ -48,12 +49,11 @@ export function ResumeDocument({ data }: ResumeDocumentProps) {
 
     const probeHeight = probe.getBoundingClientRect().height;
     const stageWidth = stage.getBoundingClientRect().width;
-    // Ignore hidden states (e.g. @media print collapsing .measure-stage / .mm-probe to 0x0)
+    // Ignore hidden states (e.g. @media print collapsing .measureStage / .mmProbe to 0x0)
     if (probeHeight <= 0 || stageWidth <= 0) return;
 
     const pageContentHeight = probeHeight - SAFETY_BUFFER_PX;
-    const gapRaw = getComputedStyle(document.documentElement).getPropertyValue('--block-gap').trim();
-    const blockGap = Number.parseFloat(gapRaw) || 13;
+    const blockGap = Number.parseFloat(getComputedStyle(stage).rowGap) || 10.5;
 
     const measurements: BlockMeasurement[] = blocks.map((block) => {
       const el = stage.querySelector<HTMLElement>(`[data-block-id="${block.id}"]`);
@@ -105,9 +105,9 @@ export function ResumeDocument({ data }: ResumeDocumentProps) {
   }, [blocks]);
 
   return (
-    <main className="resume-shell" data-paginated={paginated ? 'true' : 'false'}>
-      <div ref={probeRef} className="mm-probe" aria-hidden="true" />
-      <div ref={stageRef} className="measure-stage" aria-hidden="true">
+    <main className={styles.shell} data-paginated={paginated ? 'true' : 'false'}>
+      <div ref={probeRef} className={styles.mmProbe} aria-hidden="true" />
+      <div ref={stageRef} className={styles.measureStage} aria-hidden="true">
         {blocks.map((block) => (
           <div key={block.id} data-block-id={block.id}>
             {renderBlock(block, data)}

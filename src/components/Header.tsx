@@ -1,4 +1,5 @@
 import type { HeaderInfo } from '../data/types';
+import styles from './Header.module.css';
 
 interface HeaderProps {
   header: HeaderInfo;
@@ -6,10 +7,10 @@ interface HeaderProps {
 
 export function Header({ header }: HeaderProps) {
   return (
-    <header className="cv-header">
-      <h1 className="cv-name">{header.name}</h1>
-      <p className="cv-headline">{header.headline}</p>
-      <div className="cv-contact">
+    <header className={styles.header}>
+      <h1 className={styles.name}>{header.name}</h1>
+      <p className={styles.headline}>{header.headline}</p>
+      <div className={styles.contact}>
         <span>{header.location}</span>
         <a href={`mailto:${header.email}`}>{header.email}</a>
         {header.links.map((link) => (

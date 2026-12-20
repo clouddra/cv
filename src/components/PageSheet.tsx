@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import styles from './PageSheet.module.css';
 
 interface PageSheetProps {
   pageNumber: number;
@@ -8,17 +9,15 @@ interface PageSheetProps {
 }
 
 export function PageSheet({ pageNumber, totalPages, blockGap, children }: PageSheetProps) {
-  const contentStyle = blockGap
-    ? ({ '--page-block-gap': `${blockGap}px` } as CSSProperties)
-    : undefined;
+  const contentStyle: CSSProperties | undefined = blockGap ? { rowGap: `${blockGap}px` } : undefined;
 
   return (
-    <section className="page" aria-label={`Page ${pageNumber} of ${totalPages}`}>
-      <div className="page-content" style={contentStyle}>
+    <section className={styles.page} data-page="" aria-label={`Page ${pageNumber} of ${totalPages}`}>
+      <div className={styles.content} data-page-content="" style={contentStyle}>
         {children}
       </div>
       {totalPages > 1 && (
-        <footer className="page-footer">
+        <footer className={styles.footer} data-page-footer="">
           <span>
             Page {pageNumber} of {totalPages}
           </span>

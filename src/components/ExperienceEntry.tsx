@@ -1,53 +1,67 @@
-import type { ExperienceItem } from '../data/types';
+import type { ExperienceItem, RoleTitlePeriod } from '../data/types';
+import section from '../styles/section.module.css';
+import styles from './ExperienceEntry.module.css';
 
 interface ExperienceEntryProps {
   item: ExperienceItem;
   showSectionHeading?: boolean;
 }
 
+const RANGE_SPLIT_RE = /[–—-]/;
+
+function formatOverallPeriod(roles: RoleTitlePeriod[]): string {
+  if (roles.length === 0) return '';
+  if (roles.length === 1) return roles[0].period;
+  const start = roles[roles.length - 1].period.split(RANGE_SPLIT_RE)[0]?.trim() ?? '';
+  const endParts = roles[0].period.split(RANGE_SPLIT_RE);
+  const end = endParts[endParts.length - 1]?.trim() ?? '';
+  return start && end ? `${start} – ${end}` : roles[0].period;
+}
+
 export function ExperienceEntry({ item, showSectionHeading = false }: ExperienceEntryProps) {
-  const isSingleRole = item.roles.length === 1;
-  const headerPeriod = isSingleRole
-    ? item.roles[0].period
-    : `${item.roles[item.roles.length - 1].period.split('–')[0].trim()} – ${item.roles[0].period.split('–')[1]?.trim() ?? ''}`;
+  const isSingleRole = item.roles.length <= 1;
+  const headerPeriod = formatOverallPeriod(item.roles);
+  const primaryTitle = item.roles[0]?.title ?? '';
 
   return (
-    <article className="exp-entry">
-      {showSectionHeading && <h2 className="section-heading">Experience</h2>}
+    <article className={styles.entry}>
+      {showSectionHeading && <h2 className={section.sectionHeading}>Experience</h2>}
 
-      <div className="entry-header">
-        <h3 className="entry-org">
+      <div className={section.entryHeader}>
+        <h3 className={section.entryOrg}>
           {item.company}
-          {item.team && <span className="entry-team"> — {item.team}</span>}
+          {item.team && <span className={section.entryTeam}> — {item.team}</span>}
         </h3>
-        <span className="entry-meta">
-          {headerPeriod} · {item.location}
+        <span className={section.entryMeta}>
+          {headerPeriod ? `${headerPeriod} · ${item.location}` : item.location}
         </span>
       </div>
 
-      <p className="entry-roles">
-        {isSingleRole ? (
-          item.roles[0].title
-        ) : (
-          <>
-            {item.roles[0].title}{' '}
-            <span className="entry-role-period">
-              (promoted from {item.roles.slice(1).map((r) => r.title).join(', ')})
-            </span>
-          </>
-        )}
-      </p>
+      {primaryTitle && (
+        <p className={styles.roles}>
+          {isSingleRole ? (
+            primaryTitle
+          ) : (
+            <>
+              {primaryTitle}{' '}
+              <span className={styles.roleNote}>
+                (promoted from {item.roles.slice(1).map((r) => r.title).join(', ')})
+              </span>
+            </>
+          )}
+        </p>
+      )}
 
-      <ul className="bullet-list">
+      <ul className={styles.bullets}>
         {item.bullets.map((bullet, idx) => (
           <li key={idx}>{bullet}</li>
         ))}
       </ul>
 
       {item.techStack.length > 0 && (
-        <div className="entry-stack" aria-label="Tech stack">
+        <div className={styles.stack} aria-label="Tech stack">
           {item.techStack.map((tech) => (
-            <span key={tech} className="tech-pill">
+            <span key={tech} className={styles.pill}>
               {tech}
             </span>
           ))}

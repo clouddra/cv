@@ -6,7 +6,7 @@ Human-editable web CV built with Vite, React, and TypeScript, with deterministic
 
 - **Content:** Edit `src/data/resume.ts` to add or update roles, bullets, skills, or education.
 - **Visual tokens (colors, margins, typography):** Edit `src/styles/tokens.css`.
-- **Layout & print rules:** Edit `src/styles/resume.css` and components under `src/components/`.
+- **Layout & component styles:** Edit `src/styles/global.css`, `src/styles/section.module.css`, and colocated `*.module.css` files under `src/components/`.
 
 ## Local Setup & Scripts
 
