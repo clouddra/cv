@@ -6,10 +6,10 @@ Singapore · chong.yunlong@gmail.com · [linkedin.com/in/chongyl](https://www.li
 
 ## Technical Skills
 
-- **Languages:** Kotlin, Java, TypeScript, JavaScript, Python, SQL, C#
+- **Languages:** Kotlin, Java, TypeScript, JavaScript, Python, SQL
 - **Backend & Distributed Systems:** Temporal, Spring Boot, Node.js, GraphQL (Relay, DataLoaders), gRPC, FastAPI, Kafka, Apache Flink, Microservices, Event-Driven Architecture
 - **Frontend & Testing:** React, Next.js, Redux Toolkit, Tailwind CSS, Playwright, BDD / E2E Automation
-- **Cloud, Data & AI Tooling:** Kubernetes, Docker, AWS, Terraform, PostgreSQL, Trino/Presto, DuckDB-Wasm, Prometheus, LangChain, RAG, MCP Servers, LLM Agent Workflows
+- **Cloud, Data & AI Tooling:** Kubernetes, Docker, AWS, GCP, Terraform, PostgreSQL, Trino/Presto, DuckDB-Wasm, Prometheus, LangChain, RAG, MCP Servers, LLM Agent Workflows
 
 ---
 

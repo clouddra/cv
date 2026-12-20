@@ -15,7 +15,7 @@ export const resume: ResumeData = {
   skills: [
     {
       category: 'Languages',
-      items: ['Kotlin', 'Java', 'TypeScript', 'JavaScript', 'Python', 'SQL', 'C#'],
+      items: ['Kotlin', 'Java', 'TypeScript', 'JavaScript', 'Python', 'SQL'],
     },
     {
       category: 'Backend & Distributed Systems',
@@ -42,6 +42,7 @@ export const resume: ResumeData = {
         'Kubernetes',
         'Docker',
         'AWS',
+        'GCP',
         'Terraform',
         'PostgreSQL',
         'Trino/Presto',
