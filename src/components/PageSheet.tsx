@@ -25,7 +25,7 @@ export function PageSheet({ pageNumber, totalPages, blockGap, children }: PageSh
       {totalPages > 1 && (
         <footer className={styles.footer} data-page-footer="">
           <span>
-            Page {pageNumber} of {totalPages}
+            {pageNumber} / {totalPages}
           </span>
         </footer>
       )}
