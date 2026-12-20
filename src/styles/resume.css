@@ -144,7 +144,7 @@ a {
 }
 
 .cv-name {
-  margin: 0 0 3px;
+  margin: 0 0 5px;
   font-size: 20pt;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -262,8 +262,8 @@ a {
   padding-left: 14px;
   display: flex;
   flex-direction: column;
-  gap: 3.5px;
-  font-size: 9.1pt;
+  gap: 2.8px;
+  font-size: 9pt;
   line-height: var(--lh-body);
   color: var(--body);
 }
