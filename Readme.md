@@ -1,15 +1,24 @@
-# About
-Adaptation of Friggeri CV and https://github.com/eklenske/CV with column layouts. 
+# Yun Long Chong — CV
 
+Human-editable web CV built with Vite, React, and TypeScript, with deterministic A4 pagination and Playwright PDF generation.
 
-# License
+## Editing Your CV
 
-Copyright (C) 2015, Edgar Klenske  
-Copyright (C) 2014, Jelmer Tiete  
-Copyright (C) 2012, Adrien Friggeri
+- **Content:** Edit `src/data/resume.ts` to add or update roles, bullets, skills, or education.
+- **Visual tokens (colors, margins, typography):** Edit `src/styles/tokens.css`.
+- **Layout & print rules:** Edit `src/styles/resume.css` and components under `src/components/`.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+## Local Commands
 
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+```bash
+npm install
+npm run dev                  # Live preview with A4 page guides
+npm test                     # Run data, block, and pagination tests
+npm run build                # Typecheck and build static site into dist/
+npm run pdf                  # Generate dist/cv.pdf and verify overflow + ATS order
+npm run pdf -- --screenshots # Also export .playwright-artifacts/page-*.png
+```
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+## Deployment
+
+`.github/workflows/deploy.yml` runs tests, builds the static site, generates `dist/cv.pdf` via Playwright Chromium, and deploys `dist/` to GitHub Pages (both the live HTML view and downloadable PDF).
