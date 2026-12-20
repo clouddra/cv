@@ -41,12 +41,17 @@ export function ResumeDocument({ data }: ResumeDocumentProps) {
   ]);
   const [paginated, setPaginated] = useState(false);
 
-  const measureAndPack = () => {
+  const measureAndPack = (markReady: boolean) => {
     const stage = stageRef.current;
     const probe = probeRef.current;
     if (!stage || !probe) return;
 
-    const pageContentHeight = probe.getBoundingClientRect().height - SAFETY_BUFFER_PX;
+    const probeHeight = probe.getBoundingClientRect().height;
+    const stageWidth = stage.getBoundingClientRect().width;
+    // Ignore hidden states (e.g. @media print collapsing .measure-stage / .mm-probe to 0x0)
+    if (probeHeight <= 0 || stageWidth <= 0) return;
+
+    const pageContentHeight = probeHeight - SAFETY_BUFFER_PX;
     const gapRaw = getComputedStyle(document.documentElement).getPropertyValue('--block-gap').trim();
     const blockGap = Number.parseFloat(gapRaw) || 13;
 
@@ -61,23 +66,29 @@ export function ResumeDocument({ data }: ResumeDocumentProps) {
     const packed = packBlocks(measurements, pageContentHeight, blockGap);
     if (packed.length > 0) {
       setPages(packed);
-      setPaginated(true);
+      if (markReady) setPaginated(true);
     }
   };
 
   useLayoutEffect(() => {
-    measureAndPack();
+    measureAndPack(false);
   }, [blocks]);
 
   useEffect(() => {
     let cancelled = false;
+    let fontsReady = false;
+
     const run = () => {
-      if (!cancelled) measureAndPack();
+      if (!cancelled) measureAndPack(fontsReady);
     };
 
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(run);
+      document.fonts.ready.then(() => {
+        fontsReady = true;
+        run();
+      });
     } else {
+      fontsReady = true;
       run();
     }
 
@@ -105,12 +116,7 @@ export function ResumeDocument({ data }: ResumeDocumentProps) {
       </div>
 
       {pages.map((page, index) => (
-        <PageSheet
-          key={index}
-          pageNumber={index + 1}
-          totalPages={pages.length}
-          ownerName={data.header.name}
-        >
+        <PageSheet key={index} pageNumber={index + 1} totalPages={pages.length}>
           {page.blockIds.map((id) => {
             const block = blockMap.get(id);
             return block ? <div key={id}>{renderBlock(block, data)}</div> : null;

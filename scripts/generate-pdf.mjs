@@ -153,6 +153,13 @@ async function main() {
       }
     }
 
+    // Verify print media does not collapse pagination (guards ResizeObserver on hidden stage)
+    await page.emulateMedia({ media: 'print' });
+    const printPageCount = await page.locator('.page').count();
+    if (printPageCount !== metrics.pages.length) {
+      throw new Error(`Print media collapsed pages (${printPageCount}) !== screen pages (${metrics.pages.length})`);
+    }
+
     const pdfBuffer = await page.pdf({
       format: 'A4',
       printBackground: true,

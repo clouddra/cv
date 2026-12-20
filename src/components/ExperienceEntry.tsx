@@ -26,15 +26,16 @@ export function ExperienceEntry({ item, showSectionHeading = false }: Experience
       </div>
 
       <p className="entry-roles">
-        {isSingleRole
-          ? item.roles[0].title
-          : item.roles.map((role, idx) => (
-              <span key={role.title}>
-                {idx > 0 && ' · '}
-                {role.title}{' '}
-                <span className="entry-role-period">({role.period})</span>
-              </span>
-            ))}
+        {isSingleRole ? (
+          item.roles[0].title
+        ) : (
+          <>
+            {item.roles[0].title}{' '}
+            <span className="entry-role-period">
+              (promoted from {item.roles.slice(1).map((r) => r.title).join(', ')})
+            </span>
+          </>
+        )}
       </p>
 
       <ul className="bullet-list">
@@ -44,7 +45,13 @@ export function ExperienceEntry({ item, showSectionHeading = false }: Experience
       </ul>
 
       {item.techStack.length > 0 && (
-        <p className="entry-stack">Tech Stack: {item.techStack.join(', ')}</p>
+        <div className="entry-stack" aria-label="Tech stack">
+          {item.techStack.map((tech) => (
+            <span key={tech} className="tech-pill">
+              {tech}
+            </span>
+          ))}
+        </div>
       )}
     </article>
   );
