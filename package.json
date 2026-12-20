@@ -6,10 +6,15 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:all": "npm run build && npm run pdf",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "pdf": "node scripts/generate-pdf.mjs"
+    "test:watch": "vitest",
+    "pdf": "node scripts/generate-pdf.mjs",
+    "pdf:screenshots": "node scripts/generate-pdf.mjs --screenshots",
+    "pdf:install": "playwright install chromium",
+    "check": "npm run typecheck && npm test && npm run build:all"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.5",
