@@ -1,56 +1,13 @@
-import { createServer } from 'node:http';
-import { mkdir, readdir, readFile, stat, unlink, writeFile } from 'node:fs/promises';
-import { extname, join, resolve } from 'node:path';
+import { mkdir, readdir, unlink, writeFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
 import process from 'node:process';
 import { chromium } from 'playwright';
+import { preview } from 'vite';
 
 const ROOT = resolve(import.meta.dirname, '..');
-const DIST_DIR = join(ROOT, 'dist');
-const OUT_PDF = join(DIST_DIR, 'cv.pdf');
+const OUT_PDF = join(ROOT, 'dist', 'cv.pdf');
 const ARTIFACTS_DIR = join(ROOT, '.playwright-artifacts');
 const TAKE_SCREENSHOTS = process.argv.includes('--screenshots');
-
-const MIME_TYPES = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'application/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.woff2': 'font/woff2',
-  '.woff': 'font/woff',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.pdf': 'application/pdf',
-};
-
-function startStaticServer(dir) {
-  return new Promise((resolveServer, rejectServer) => {
-    const server = createServer(async (req, res) => {
-      try {
-        const urlPath = (req.url || '/').split('?')[0];
-        const safePath = urlPath === '/' ? '/index.html' : urlPath;
-        const filePath = join(dir, safePath);
-        const info = await stat(filePath);
-        if (!info.isFile()) {
-          res.writeHead(404);
-          res.end('Not found');
-          return;
-        }
-        const body = await readFile(filePath);
-        const mime = MIME_TYPES[extname(filePath)] || 'application/octet-stream';
-        res.writeHead(200, { 'Content-Type': mime });
-        res.end(body);
-      } catch {
-        res.writeHead(404);
-        res.end('Not found');
-      }
-    });
-
-    server.on('error', rejectServer);
-    server.listen(0, '127.0.0.1', () => {
-      const address = server.address();
-      resolveServer({ server, url: `http://127.0.0.1:${address.port}` });
-    });
-  });
-}
 
 function countPdfPages(pdfBuffer) {
   const text = pdfBuffer.toString('latin1');
@@ -72,7 +29,13 @@ async function clearOldScreenshots(dir) {
 }
 
 async function main() {
-  const { server, url } = await startStaticServer(DIST_DIR);
+  const previewServer = await preview({
+    root: ROOT,
+    preview: { host: '127.0.0.1', port: 0 },
+  });
+  const url = previewServer.resolvedUrls?.local[0];
+  if (!url) throw new Error('Vite preview server failed to resolve local URL.');
+
   const browser = await chromium.launch();
 
   try {
@@ -179,7 +142,7 @@ async function main() {
     console.log(`Generated ${OUT_PDF} (${pdfPageCount} pages, ${(pdfBuffer.length / 1024).toFixed(1)} KB) — ATS reading order OK.`);
   } finally {
     await browser.close();
-    server.close();
+    previewServer.httpServer.close();
   }
 }
 
