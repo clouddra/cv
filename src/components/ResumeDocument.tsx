@@ -1,0 +1,122 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { ResumeData } from '../data/types';
+import { buildAtomicBlocks, type AtomicBlock } from '../lib/blocks';
+import { packBlocks, type BlockMeasurement, type PageAllocation } from '../lib/paginate';
+import { EducationSection } from './EducationSection';
+import { ExperienceEntry } from './ExperienceEntry';
+import { Header } from './Header';
+import { PageSheet } from './PageSheet';
+import { SkillsSection } from './SkillsSection';
+
+interface ResumeDocumentProps {
+  data: ResumeData;
+}
+
+const SAFETY_BUFFER_PX = 4;
+
+function renderBlock(block: AtomicBlock, data: ResumeData) {
+  switch (block.kind) {
+    case 'header':
+      return <Header header={data.header} />;
+    case 'skills':
+      return <SkillsSection skills={data.skills} />;
+    case 'experience-first':
+      return <ExperienceEntry item={data.experience[block.experienceIndex]} showSectionHeading />;
+    case 'experience':
+      return <ExperienceEntry item={data.experience[block.experienceIndex]} />;
+    case 'education':
+      return <EducationSection education={data.education} />;
+  }
+}
+
+export function ResumeDocument({ data }: ResumeDocumentProps) {
+  const blocks = useMemo(() => buildAtomicBlocks(data), [data]);
+  const blockMap = useMemo(() => new Map(blocks.map((b) => [b.id, b])), [blocks]);
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const probeRef = useRef<HTMLDivElement>(null);
+
+  const [pages, setPages] = useState<PageAllocation[]>(() => [
+    { blockIds: blocks.map((b) => b.id), usedHeight: 0, fillRatio: 0 },
+  ]);
+  const [paginated, setPaginated] = useState(false);
+
+  const measureAndPack = () => {
+    const stage = stageRef.current;
+    const probe = probeRef.current;
+    if (!stage || !probe) return;
+
+    const pageContentHeight = probe.getBoundingClientRect().height - SAFETY_BUFFER_PX;
+    const gapRaw = getComputedStyle(document.documentElement).getPropertyValue('--block-gap').trim();
+    const blockGap = Number.parseFloat(gapRaw) || 13;
+
+    const measurements: BlockMeasurement[] = blocks.map((block) => {
+      const el = stage.querySelector<HTMLElement>(`[data-block-id="${block.id}"]`);
+      return {
+        id: block.id,
+        height: el ? Math.ceil(el.getBoundingClientRect().height) : 0,
+      };
+    });
+
+    const packed = packBlocks(measurements, pageContentHeight, blockGap);
+    if (packed.length > 0) {
+      setPages(packed);
+      setPaginated(true);
+    }
+  };
+
+  useLayoutEffect(() => {
+    measureAndPack();
+  }, [blocks]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const run = () => {
+      if (!cancelled) measureAndPack();
+    };
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(run);
+    } else {
+      run();
+    }
+
+    const stage = stageRef.current;
+    if (!stage || typeof ResizeObserver === 'undefined') return () => { cancelled = true; };
+
+    const observer = new ResizeObserver(run);
+    observer.observe(stage);
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
+  }, [blocks]);
+
+  return (
+    <main className="resume-shell" data-paginated={paginated ? 'true' : 'false'}>
+      <div ref={probeRef} className="mm-probe" aria-hidden="true" />
+      <div ref={stageRef} className="measure-stage" aria-hidden="true">
+        {blocks.map((block) => (
+          <div key={block.id} data-block-id={block.id}>
+            {renderBlock(block, data)}
+          </div>
+        ))}
+      </div>
+
+      {pages.map((page, index) => (
+        <PageSheet
+          key={index}
+          pageNumber={index + 1}
+          totalPages={pages.length}
+          ownerName={data.header.name}
+        >
+          {page.blockIds.map((id) => {
+            const block = blockMap.get(id);
+            return block ? <div key={id}>{renderBlock(block, data)}</div> : null;
+          })}
+        </PageSheet>
+      ))}
+    </main>
+  );
+}
