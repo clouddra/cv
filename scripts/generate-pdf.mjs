@@ -43,7 +43,10 @@ async function main() {
   const browser = await chromium.launch();
 
   try {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 1000 }, deviceScaleFactor: 2 });
+    const page = await browser.newPage({
+      viewport: { width: 1280, height: 1000 },
+      deviceScaleFactor: 2,
+    });
     await page.goto(server.resolvedUrls.local[0], { waitUntil: 'networkidle' });
     await page.waitForSelector('[data-paginated="true"]');
 

@@ -3,7 +3,8 @@ import type { ResumeData } from './types';
 export const resume: ResumeData = {
   header: {
     name: 'Yun Long Chong',
-    headline: 'Senior Software Engineer | Distributed Systems & Full-Stack | Former Engineering Lead',
+    headline:
+      'Senior Software Engineer | Distributed Systems & Full-Stack | Former Engineering Lead',
     location: 'Singapore',
     email: 'chong.yunlong@gmail.com',
     links: [
@@ -34,7 +35,14 @@ export const resume: ResumeData = {
     },
     {
       category: 'Frontend & Testing',
-      items: ['React', 'Next.js', 'Redux Toolkit', 'Tailwind CSS', 'Playwright', 'BDD / E2E Automation'],
+      items: [
+        'React',
+        'Next.js',
+        'Redux Toolkit',
+        'Tailwind CSS',
+        'Playwright',
+        'BDD / E2E Automation',
+      ],
     },
     {
       category: 'Cloud, Data & AI Tooling',
@@ -73,7 +81,19 @@ export const resume: ResumeData = {
         'Optimized E2E integration test (BDD) pipelines to cut CI runtimes by 32–59% and standardized Docker Compose local dev environments. Saved ~80% effort on a domain-wide logging migration using reusable AI prompts adopted across teams (Company Hackathon Honorable Mention).',
         'Led an object-level authorization (BOLA) security audit and remediation across 147 endpoints in 6 services, and coordinated PostgreSQL 17 upgrades across lending teams.',
       ],
-      techStack: ['Kotlin', 'Java', 'Temporal', 'PostgreSQL', 'GraphQL', 'gRPC', 'Kafka', 'React', 'TypeScript', 'Kubernetes', 'Docker'],
+      techStack: [
+        'Kotlin',
+        'Java',
+        'Temporal',
+        'PostgreSQL',
+        'GraphQL',
+        'gRPC',
+        'Kafka',
+        'React',
+        'TypeScript',
+        'Kubernetes',
+        'Docker',
+      ],
     },
     {
       id: 'gic',
@@ -87,7 +107,15 @@ export const resume: ResumeData = {
         'Optimized CI/CD pipelines for a large-scale JavaScript codebase, cutting build times 4× (from 20 minutes to 5 minutes) and accelerating deployment velocity.',
         'Diagnosed cross-border network routing bottlenecks and implemented compression techniques that cut overseas office bandwidth consumption by 30%+.',
       ],
-      techStack: ['Python', 'FastAPI', 'React', 'TypeScript', 'DuckDB-Wasm', 'Kubernetes', 'LangChain'],
+      techStack: [
+        'Python',
+        'FastAPI',
+        'React',
+        'TypeScript',
+        'DuckDB-Wasm',
+        'Kubernetes',
+        'LangChain',
+      ],
     },
     {
       id: 'goto',
@@ -102,7 +130,17 @@ export const resume: ResumeData = {
         'Built real-time data processing pipelines with Apache Flink and Kafka, establishing reusable Helm charts, CI/CD templates, and automated Kafka Connect operations.',
         'Elevated frontend engineering standards across the org by introducing OpenAPI client generation, Redux Toolkit, and Tailwind CSS, cutting boilerplate and runtime errors.',
       ],
-      techStack: ['Java', 'Spring Boot', 'TypeScript', 'React', 'Python', 'Apache Flink', 'Kafka', 'Kubernetes', 'Playwright'],
+      techStack: [
+        'Java',
+        'Spring Boot',
+        'TypeScript',
+        'React',
+        'Python',
+        'Apache Flink',
+        'Kafka',
+        'Kubernetes',
+        'Playwright',
+      ],
     },
     {
       id: 'indeed',
@@ -116,7 +154,16 @@ export const resume: ResumeData = {
         'Modernized the Indeed Certifications platform from legacy Django templates to a decoupled React and Spring Boot architecture, improving performance and iteration speed.',
         'Built Trino/Presto ETL pipelines to track conversion and A/B testing metrics, and coached engineers across teams on TypeScript, React, and Spring Boot API design.',
       ],
-      techStack: ['Java', 'Spring Boot', 'Node.js', 'TypeScript', 'Next.js', 'React', 'Python', 'Trino/Presto'],
+      techStack: [
+        'Java',
+        'Spring Boot',
+        'Node.js',
+        'TypeScript',
+        'Next.js',
+        'React',
+        'Python',
+        'Trino/Presto',
+      ],
     },
     {
       id: 'nutonomy',
@@ -134,7 +181,18 @@ export const resume: ResumeData = {
         'Replaced manual SSH deployments with one-command Terraform and AWS Serverless pipelines across backend microservices, reducing deployment errors and improving uptime.',
         'Pioneered .NET Core microservices on Linux, modernized the frontend stack to TypeScript and React, and deployed company-wide authentication and authorization via Auth0.',
       ],
-      techStack: ['AWS', 'Docker', 'Terraform', 'Serverless', '.NET Core', 'TypeScript', 'React', 'three.js', 'Hadoop', 'Python'],
+      techStack: [
+        'AWS',
+        'Docker',
+        'Terraform',
+        'Serverless',
+        '.NET Core',
+        'TypeScript',
+        'React',
+        'three.js',
+        'Hadoop',
+        'Python',
+      ],
     },
     {
       id: 'govtech',

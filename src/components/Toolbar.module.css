@@ -27,7 +27,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: background-color 120ms ease, border-color 120ms ease;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
 }
 
 .btn:hover {

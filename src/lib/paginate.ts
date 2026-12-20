@@ -28,8 +28,7 @@ export function packBlocks(
   const minStretchFill = options.minStretchFill ?? 0.72;
 
   if (pageContentHeight <= 0) {
-    const usedHeight =
-      blocks.reduce((sum, b) => sum + b.height, 0) + safeGap * (blocks.length - 1);
+    const usedHeight = blocks.reduce((sum, b) => sum + b.height, 0) + safeGap * (blocks.length - 1);
     return [{ blockIds: blocks.map((b) => b.id), usedHeight, fillRatio: 1, blockGap: safeGap }];
   }
 

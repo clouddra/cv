@@ -13,8 +13,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
       <div className={styles.list}>
         {skills.map((group) => (
           <p key={group.category} className={styles.row}>
-            <strong className={styles.category}>{group.category}:</strong>{' '}
-            {group.items.join(', ')}
+            <strong className={styles.category}>{group.category}:</strong> {group.items.join(', ')}
           </p>
         ))}
       </div>

@@ -16,17 +16,20 @@ npm install              # Installs React, Vite, Vitest, and Playwright
 npm run pdf:install      # Downloads Playwright Chromium binary (one-time)
 ```
 
-| Script | What it does |
-| --- | --- |
-| `npm run dev` | Live preview with A4 page guides |
-| `npm test` | Run data, block, and pagination tests |
-| `npm run test:watch` | Run Vitest in watch mode |
-| `npm run typecheck` | Run TypeScript strict typecheck |
-| `npm run build` | Typecheck and build static site into `dist/` |
-| `npm run pdf` | Generate `dist/cv.pdf` and verify overflow + ATS reading order |
-| `npm run pdf:screenshots` | Generate `dist/cv.pdf` + `.playwright-artifacts/page-*.png` |
-| `npm run build:all` | Build static site and generate `dist/cv.pdf` |
-| `npm run check` | Full local verification (`typecheck` + `test` + `build:all`) |
+| Script                    | What it does                                                                           |
+| ------------------------- | -------------------------------------------------------------------------------------- |
+| `npm run dev`             | Live preview with A4 page guides                                                       |
+| `npm test`                | Run data, block, and pagination tests                                                  |
+| `npm run test:watch`      | Run Vitest in watch mode                                                               |
+| `npm run typecheck`       | Run TypeScript strict typecheck                                                        |
+| `npm run lint`            | Lint JS/TS/React with Oxlint                                                           |
+| `npm run format`          | Format code, CSS, HTML, JSON, and YAML with Oxfmt                                      |
+| `npm run format:check`    | Check formatting without modifying files                                               |
+| `npm run build`           | Typecheck and build static site into `dist/`                                           |
+| `npm run pdf`             | Generate `dist/cv.pdf` and verify overflow + ATS reading order                         |
+| `npm run pdf:screenshots` | Generate `dist/cv.pdf` + `.playwright-artifacts/page-*.png`                            |
+| `npm run build:all`       | Build static site and generate `dist/cv.pdf`                                           |
+| `npm run check`           | Full local verification (`lint` + `format:check` + `typecheck` + `test` + `build:all`) |
 
 ## Deployment
 

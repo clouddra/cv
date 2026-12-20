@@ -93,7 +93,10 @@ export function ResumeDocument({ data }: ResumeDocumentProps) {
     }
 
     const stage = stageRef.current;
-    if (!stage || typeof ResizeObserver === 'undefined') return () => { cancelled = true; };
+    if (!stage || typeof ResizeObserver === 'undefined')
+      return () => {
+        cancelled = true;
+      };
 
     const observer = new ResizeObserver(run);
     observer.observe(stage);

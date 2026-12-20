@@ -45,7 +45,12 @@ export function ExperienceEntry({ item, showSectionHeading = false }: Experience
             <>
               {primaryTitle}{' '}
               <span className={styles.roleNote}>
-                (promoted from {item.roles.slice(1).map((r) => r.title).join(', ')})
+                (promoted from{' '}
+                {item.roles
+                  .slice(1)
+                  .map((r) => r.title)
+                  .join(', ')}
+                )
               </span>
             </>
           )}

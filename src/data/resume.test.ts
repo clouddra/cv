@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { resume } from './resume';
 
-const FORBIDDEN_PATTERNS = [/\bDiagno\b/, /\bCCSS\b/, /\b180-DPD\b/, /\bvictorialogs-mcp\b/, /\bStaff Scope\b/, /\bStaff-Scope\b/];
+const FORBIDDEN_PATTERNS = [
+  /\bDiagno\b/,
+  /\bCCSS\b/,
+  /\b180-DPD\b/,
+  /\bvictorialogs-mcp\b/,
+  /\bStaff Scope\b/,
+  /\bStaff-Scope\b/,
+];
 
 describe('resume data', () => {
   it('contains all 6 roles and 4 skill groups', () => {

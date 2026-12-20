@@ -9,10 +9,16 @@ interface PageSheetProps {
 }
 
 export function PageSheet({ pageNumber, totalPages, blockGap, children }: PageSheetProps) {
-  const contentStyle: CSSProperties | undefined = blockGap ? { rowGap: `${blockGap}px` } : undefined;
+  const contentStyle: CSSProperties | undefined = blockGap
+    ? { rowGap: `${blockGap}px` }
+    : undefined;
 
   return (
-    <section className={styles.page} data-page="" aria-label={`Page ${pageNumber} of ${totalPages}`}>
+    <section
+      className={styles.page}
+      data-page=""
+      aria-label={`Page ${pageNumber} of ${totalPages}`}
+    >
       <div className={styles.content} data-page-content="" style={contentStyle}>
         {children}
       </div>
