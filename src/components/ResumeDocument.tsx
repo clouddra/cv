@@ -37,7 +37,7 @@ export function ResumeDocument({ data }: ResumeDocumentProps) {
   const probeRef = useRef<HTMLDivElement>(null);
 
   const [pages, setPages] = useState<PageAllocation[]>(() => [
-    { blockIds: blocks.map((b) => b.id), usedHeight: 0, fillRatio: 0 },
+    { blockIds: blocks.map((b) => b.id), usedHeight: 0, fillRatio: 0, blockGap: 10.5 },
   ]);
   const [paginated, setPaginated] = useState(false);
 
@@ -116,7 +116,12 @@ export function ResumeDocument({ data }: ResumeDocumentProps) {
       </div>
 
       {pages.map((page, index) => (
-        <PageSheet key={index} pageNumber={index + 1} totalPages={pages.length}>
+        <PageSheet
+          key={index}
+          pageNumber={index + 1}
+          totalPages={pages.length}
+          blockGap={page.blockGap}
+        >
           {page.blockIds.map((id) => {
             const block = blockMap.get(id);
             return block ? <div key={id}>{renderBlock(block, data)}</div> : null;
