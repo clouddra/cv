@@ -18,14 +18,14 @@ Singapore · chong.yunlong@gmail.com · [linkedin.com/in/chongyl](https://www.li
 ### Airwallex — Lending
 **Senior Software Engineer** · Singapore · *Sep 2024 – Present*
 
-- Architected and delivered a greenfield collections service with cross-team CRM integration. Automated delinquency tracking, immutable repayment plans, installment retries, write-off workflows, and isolated headless-Chromium PDF statements.
+- Architected and led delivery of a greenfield collections service with cross-team CRM integration. Automated delinquency tracking, repayment plans, installment retries, write-off workflows, and isolated headless-Chromium PDF statements.
 - Originated system architecture and RFCs across 4 domains (Lending, Payments, Issuing, Risk) for instant supplier funding, embedded credit cards, and Plaid bank-data underwriting. Shipped staging stubs to unblock partner teams in parallel.
 - Owned flexible statement cycles end-to-end across distributed services and migrated 5+ services to a single authoritative statement service on Temporal.
 - Led backend delivery of automated credit-to-disbursement underwriting using a zero-downtime coexistence schema strategy, and shipped multi-currency automatic card repayments.
 - Unified fragmented REST endpoints into a Relay-compliant GraphQL layer with DataLoaders and typesafe Kotlin generators to reduce mobile latency. Built public multi-tenant spend-limit APIs (ETag/CAS) and cross-region routing across SG, HK, and US data centers.
 - Built Okta-authenticated internal MCP servers and CLIs, including a log-query MCP and an AI coding-agent CLI/MCP bridge. Operationalized an AI on-call debugging agent resolving 50%+ of lending incidents and integrated Lending into the customer-facing AI copilot.
 - Optimized E2E integration test (BDD) pipelines to cut CI runtimes by 32–59% and standardized Docker Compose local dev environments. Saved ~80% effort on a domain-wide logging migration using reusable AI prompts adopted across teams (Company Hackathon Honorable Mention).
-- Led an object-level authorization (BOLA) security audit and remediation across 147 endpoints in 6 services. Coordinated PostgreSQL 17 upgrades across both lending sub-teams and anchored code quality across 38+ repositories (442+ merged MRs, top Core Banking reviewer).
+- Led an object-level authorization (BOLA) security audit and remediation across 147 endpoints in 6 services, and coordinated PostgreSQL 17 upgrades across lending teams.
 
 *Tech Stack: Kotlin, Java, Temporal, PostgreSQL, GraphQL, gRPC, Kafka, React, TypeScript, Kubernetes, Docker*
 
